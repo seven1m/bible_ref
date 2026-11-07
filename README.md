@@ -19,6 +19,20 @@ ref.normalize
 # "John 3:16"
 ```
 
+## Languages
+
+Pass a language code to parse localized book names and abbreviations:
+
+```ruby
+BibleRef::Reference.new('요한복음 3:16', language: 'kor').book_id # => 'JHN'
+BibleRef::Reference.new('5. Mose 3:16', language: 'deu').book_id # => 'DEU'
+```
+
+Additional supported codes include `dan`, `dut`, `fin`, `heb`, `hun`, `jpn`,
+`nor`, `pol`, `swa`, `swe`, `tgl`, `vie`, and `zh-cn` (Simplified Chinese).
+Traditional Chinese continues to use `zh-tw`. Book-name data credits are in
+[SOURCES.md](lib/bible_ref/languages/SOURCES.md).
+
 ## Ranges
 
 Call `#ranges` to get from/to pairs of verses.
