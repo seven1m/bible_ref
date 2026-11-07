@@ -9,6 +9,11 @@ module BibleRef
         book_name = replace_roman_numerals(book_name)
         return book_name.upcase if books[book_name.upcase] # already normalized
 
+        exact = canon.books.find do |book|
+          books[book] && book_name.downcase == books[book][:name].downcase
+        end
+        return exact if exact
+
         canon.books.each do |book|
           details = books[book]
           next if details.nil?
