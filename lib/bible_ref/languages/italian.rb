@@ -12,7 +12,7 @@ module BibleRef
           'NUM' => { match: /^num/,      name: 'Numeri'              },
           'DEU' => { match: /^deut?/,    name: 'Deuteronomio'        },
           'JOS' => { match: /^gios/,     name: 'Giosuè'              },
-          'JDG' => { match: /^giud/,     name: 'Giudici'             },
+          'JDG' => { match: /\A(?:gdc|giudici?)\.?\z/,     name: 'Giudici'             },
           'RUT' => { match: /^rut/,      name: 'Rut'                 },
           '1SA' => { match: /^1 ?sam/,   name: '1 Samuele'           },
           '2SA' => { match: /^2 ?sam/,   name: '2 Samuele'           },
@@ -70,7 +70,7 @@ module BibleRef
           '1JN' => { match: /^1 ?giov/,  name: '1 Giovanni'          },
           '2JN' => { match: /^2 ?giov/,  name: '2 Giovanni'          },
           '3JN' => { match: /^3 ?giov/,  name: '3 Giovanni'          },
-          'JUD' => { match: /^giud/,     name: 'Giuda'               },
+          'JUD' => { match: /\A(?:gd|giuda)\.?\z/,     name: 'Giuda'               },
           'REV' => { match: /^apoc/,     name: 'Apocalisse'          }
         }
       end
