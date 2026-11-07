@@ -84,13 +84,11 @@ module BibleRef
     def standardize_single_chapter_book
       return if @single_chapter_book_matching == :indifferent
       return @reference if @reference.include? ':'
+      return unless @details
+      book = @details[:book].dup
       return unless %w[OBA PHM 2JN 3JN JUD].include?(book_id)
       return if refs_as_array.any? { |r| r[:verse] }
 
-      matches = @reference.match(/^([\d]?[\D\s]*)/)
-      #return @reference if matches.length() == 0
-
-      book = matches[0].strip
       requested = @reference.sub(book, '').strip
       @reference = "#{book} 1:#{requested}"
       @details = parse

@@ -156,4 +156,12 @@ describe BibleRef::Parser do
       }
     )
   end
+
+  it 'parses numbered books beyond the fourth book of Moses' do
+    expect(parse('5. Mose 3:16')).to eq(book: '5. Mose', refs: { chapter: 3, verse: 16 })
+  end
+
+  it 'parses numbers inside a localized book name' do
+    expect(parse('요한2서 1:8')).to eq(book: '요한2서', refs: { chapter: 1, verse: 8 })
+  end
 end

@@ -29,7 +29,8 @@ module BibleRef
     rule(:chapter)     { num.as(:chapter) }
     rule(:verse)       { num.as(:verse) }
 
-    rule(:word)        { (match("[1234]").maybe >> match("[^0-9]").repeat(1)).as(:word) }
+    rule(:book_number) { match("[1-5]") >> (str(".").maybe >> space.maybe >> match("[[:alpha:]]")).present? }
+    rule(:word)        { (book_number | match("[^0-9]")).repeat(1).as(:word) }
     rule(:separator)   { (str(",") >> space.maybe) | (space.maybe >> str("&") >> space.maybe) }
     rule(:num)         { match("[0-9]").repeat(1).as(:num) }
     rule(:space)       { str(" ").repeat(1) }
