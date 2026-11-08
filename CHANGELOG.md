@@ -1,5 +1,12 @@
 # Change Log
 
+## 2.1.0 (2026-11-07)
+
+- FEAT: Add Danish, Dutch, Finnish, German, Hebrew, Hungarian, Japanese, Korean, Norwegian, Polish, Swahili, Swedish, Tagalog, Vietnamese, and Simplified Chinese
+- FIX: Parse localized numbered book names and single-chapter references
+- FIX: Disambiguate book names and abbreviations; reject unrelated prefixes and suffixes
+- FIX: Use native Russian numbering for Ezra and Esdras
+
 ## 2.0.0 (2025-08-26)
 
 - FIX: A number of issues with regexp matching were fixed in the language files
