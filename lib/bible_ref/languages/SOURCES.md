@@ -1,11 +1,30 @@
-Book names and aliases in chinese_simplified.rb, danish.rb, dutch.rb, finnish.rb,
-german.rb, hebrew.rb, hungarian.rb, japanese.rb, korean.rb, norwegian.rb, polish.rb,
-swahili.rb, swedish.rb, tagalog.rb, and vietnamese.rb are adapted from the preferred
-book names and language data in Bible Passage Reference Parser Languages:
+Book names and aliases in the language files, and the abbreviation test fixture,
+are adapted from Bible Passage Reference Parser Languages (MIT):
 https://github.com/openbibleinfo/Bible-Passage-Reference-Parser-Languages/tree/5735787d970a87483eac580e5c1d1b5192c3ed48
 
 Hebrew and Simplified Chinese display names follow the corresponding open-bibles
 USFX book headings.
+
+Abbreviations were also checked against these published references:
+
+- [Danish Bible Society](https://www.bibelselskabet.dk/sites/default/files/files/bibellaeseplan_2024-2025_dansk.pdf)
+- [Dutch abbreviation reference](https://www.stilus.nl/oudheid/wdo/BIJBAFKO.html)
+- [German Bible Society](https://www.die-bibel.de/abkuerzungen-der-bibel)
+- [Finnish Bible Society](https://www.raamattu.fi/kaannokset/raamattu-1992/raamatun-kirjojen-nimet-ja-niista-kaytettavat-lyhenteet)
+- [Tel Aviv University (Hebrew)](https://humanities.tau.ac.il/bible/htw)
+- [Hungarian Bible Society](https://bibliatarsulat.hu/wp-content/uploads/2023/04/a-bibliai-konyvek-idezesenek-modja.pdf)
+- [Korean Bible Society](https://www.bskorea.or.kr/images/pdf/2/jk_6.pdf)
+- [Arabic abbreviations](https://st-takla.org/faq/bible/abbreviations.html)
+- [Tagalog abbreviations](https://www.churchofjesuschrist.org/study/scriptures/quad/quad/abbreviations?lang=tgl)
+
+`Ez` denotes Ezekiel in Dutch and Tagalog; use `Ezr` or `Ezra` for Ezra.
+Ambiguous aliases are omitted unless a preferred abbreviation or existing distinct
+match resolves them. Canonical book IDs retain priority.
+Russian Ezra/Esdras aliases follow native numbering: `1 Ездры` is Ezra,
+`2 Ездры` is 1 Esdras, and `3 Ездры` is 2 Esdras ([reference](https://azbyka.ru/otechnik/Dmitrij_Dobykin/nekanonicheskie-knigi-vethogo-zaveta/)).
+Patterns match complete aliases, with an optional final abbreviation period.
+The abbreviation fixture in `spec/fixtures/book_abbreviations.yml` records expected
+book IDs independently of the matching patterns.
 
 Copyright (c) 2026 Stephen Smith
 
