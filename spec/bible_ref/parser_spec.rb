@@ -164,4 +164,18 @@ describe BibleRef::Parser do
   it 'parses numbers inside a localized book name' do
     expect(parse('요한2서 1:8')).to eq(book: '요한2서', refs: { chapter: 1, verse: 8 })
   end
+
+  it 'keeps a trailing book number separate from the chapter' do
+    expect(parse('サムエル 1 3:16')).to eq(book: 'サムエル 1', refs: { chapter: 3, verse: 16 })
+    expect(parse('요1. 3:16')).to eq(book: '요1.', refs: { chapter: 3, verse: 16 })
+  end
+
+  it 'parses a multi-digit number within a book name' do
+    expect(parse('Psalm 151 1:1')).to eq(book: 'Psalm 151', refs: { chapter: 1, verse: 1 })
+  end
+
+  it 'parses localized ordinal markers' do
+    expect(parse('1° Samuele 3:16')).to eq(book: '1° Samuele', refs: { chapter: 3, verse: 16 })
+    expect(parse('1-я Царств 3:16')).to eq(book: '1-я Царств', refs: { chapter: 3, verse: 16 })
+  end
 end
